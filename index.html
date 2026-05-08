@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Records</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='[w3.org](http://www.w3.org/2000/svg)' viewBox='0 0 100 100'><rect fill='%232563eb' width='100' height='100' rx='20'/><text x='50' y='65' font-size='50' text-anchor='middle' fill='white'>📄</text></svg>">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📄 Document Records</h1>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search by file name or regarding...">
+        <button id="clearSearch" class="btn-icon" title="Clear search">✕</button>
+      </div>
+    </header>
+
+    <main>
+      <button id="addNewBtn" class="btn-primary">+ Add New Record</button>
+      
+      <div id="recordsList" class="records-list"></div>
+      <p id="noRecords" class="no-records">No records found. Add your first document record!</p>
+    </main>
+
+    <!-- Modal for Add/Edit -->
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Add New Record</h2>
+          <button id="closeModal" class="btn-icon">✕</button>
+        </div>
+        <form id="recordForm">
+          <div class="form-group">
+            <label for="fileName">File Name / Document Name *</label>
+            <input type="text" id="fileName" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fromField">From</label>
+              <input type="text" id="fromField">
+            </div>
+            <div class="form-group">
+              <label for="toField">To</label>
+              <input type="text" id="toField">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dateField">Date</label>
+              <input type="date" id="dateField">
+            </div>
+            <div class="form-group">
+              <label for="receivedOn">Received On</label>
+              <input type="date" id="receivedOn">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="regarding">Regarding</label>
+            <input type="text" id="regarding">
+          </div>
+          <div class="form-group">
+            <label for="receivedFrom">Received From</label>
+            <input type="text" id="receivedFrom">
+          </div>
+          <div class="form-group">
+            <label for="filedIn">Filed In</label>
+            <input type="text" id="filedIn">
+          </div>
+          <div class="form-group">
+            <label for="remarks">Remarks</label>
+            <textarea id="remarks" rows="3"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="cancelBtn" class="btn-secondary">Cancel</button>
+            <button type="submit" class="btn-primary">Save Record</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- View Modal -->
+    <div id="viewModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Record Details</h2>
+          <button id="closeViewModal" class="btn-icon">✕</button>
+        </div>
+        <div id="viewContent" class="view-content"></div>
+        <div class="form-actions">
+          <button id="editFromView" class="btn-secondary">Edit</button>
+          <button id="deleteFromView" class="btn-danger">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
